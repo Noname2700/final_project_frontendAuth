@@ -1,7 +1,6 @@
 import { useForm } from "../../hooks/useForm";
 import { useEffect } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
-import { use } from "react";
 
 function RegisterModal({
   isOpen,
@@ -18,7 +17,7 @@ function RegisterModal({
 
   useEffect(() => {
     if (isOpen) {
-      resetForm({email:'', password:'', username:''});
+      resetForm({ email: "", password: "", username: "" });
     }
   }, [isOpen, resetForm]);
 
@@ -30,6 +29,7 @@ function RegisterModal({
       handleRegister({ email, password, username });
     }
   };
+
   return (
     <ModalWithForm
       title="Sign Up"
@@ -40,7 +40,6 @@ function RegisterModal({
       isValid={isValid}
       hideSubmitButton={true}
     >
-      {" "}
       <label className="modal__label">
         <input
           name="email"
@@ -76,12 +75,14 @@ function RegisterModal({
         <span className="modal__error">{errors.username}</span>
       </label>
       <div className="modal__button-row">
+        {errorMessage && <span className="modal__error modal__error_visible">{errorMessage}</span>}
         <button
           type="submit"
-          buttontext="Sign Up"
-          className={`modal__submit-btn ${isValid ? "modal__submit-btn_disabled" : ""}`}
+          className={`modal__submit-btn ${!isValid ? "modal__submit-btn_disabled" : ""}`}
           disabled={!isValid}
-        ></button>
+        >
+          Sign Up
+        </button>
         <button
           type="button"
           className="modal__link-btn"

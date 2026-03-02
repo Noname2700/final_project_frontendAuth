@@ -12,7 +12,7 @@
   z-index: 1000;
 }
 
-.modal_opened {
+.modal-opened {
   visibility: visible;
 }
 

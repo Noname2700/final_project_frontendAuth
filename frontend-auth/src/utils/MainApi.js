@@ -1,20 +1,17 @@
 import axios from 'axios';
 
-const BASE_URL = process.env.API_BASE_URL;
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function checkResponse(response) {
     return response.data;
 }
 
-axios.post(`${BASE_URL}/signup`)
-    .then(response => {
-        console.log(response.data);
-    }).catch(error => {
-        console.error("Error fetching data: ", error);
-    });
+export function signup(userData) {
+    return axios.post(`${BASE_URL}/signup`, userData)
+        .then(checkResponse);
+}
 
-axios.post(`${BASE_URL}/signin`).then(response => {
-    console.log(response.data);
-}).catch(error => {
-    console.error("Error fetching data: ", error);
-});
+export function signin(credentials) {
+    return axios.post(`${BASE_URL}/signin`, credentials)
+        .then(checkResponse);
+}

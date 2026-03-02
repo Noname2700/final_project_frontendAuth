@@ -1,16 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import LoginModal from "../components/LoginModal/LoginModal";
 import RegisterModal from "../components/RegisterModal/RegisterModal";
 import "./App.css";
-import { useCallback } from "react";
 
 function App() {
   const [activeModal, setActiveModal] = useState(null);
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-    username: "",
-  });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -22,10 +16,6 @@ function App() {
     setActiveModal("login");
   };
 
-  const closeModal = () => {
-    setActiveModal(null);
-  };
-
   const handleSwitchToRegister = () => {
     setActiveModal("register");
   };
@@ -33,8 +23,6 @@ function App() {
   const handleSwitchToLogin = () => {
     setActiveModal("login");
   };
-
-  
 
   const handleRegister = ({ email, password, username }) => {
     if (!email || !password || !username) {
@@ -56,7 +44,7 @@ function App() {
 
     console.log("Registering with: ", { email, password, username });
     setIsLoggedIn(true);
-    closeModal();
+    setActiveModal(null);
   };
 
   const handleLogin = ({ email, password }) => {
@@ -78,18 +66,11 @@ function App() {
     }
     console.log("Logging in with: ", { email, password });
     setIsLoggedIn(true);
-    closeModal();
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => {
-      return { ...prevData, [name]: value };
-    });
+    setActiveModal(null);
   };
 
   const closeActiveModal = useCallback(() => {
-    setActiveModal("");
+    setActiveModal(null);
   }, []);
 
   const handleEscape = useCallback(
@@ -100,12 +81,6 @@ function App() {
     },
     [closeActiveModal],
   );
-
-  const handleOverlayClick = (e) => {
-    if (e.target.className === "modal-overlay") {
-      closeActiveModal();
-    }
-  };
 
   useEffect(() => {
     if (!activeModal) return;
@@ -118,18 +93,23 @@ function App() {
   return (
     <div className="page">
       <h1>Welcome to the Auth App</h1>
+      {isLoggedIn ? (
+        <p>You are logged in.</p>
+      ) : (
+        <>
+          <button className="page__button" type="button" onClick={openLoginModal}>
+            Sign In
+          </button>
 
-      <button className="page__button" type="button" onClick={openLoginModal}>
-        Sign In
-      </button>
-
-      <button
-        className="page__button"
-        type="button"
-        onClick={openRegisterModal}
-      >
-        Register
-      </button>
+          <button
+            className="page__button"
+            type="button"
+            onClick={openRegisterModal}
+          >
+            Register
+          </button>
+        </>
+      )}
 
       <RegisterModal
         isOpen={activeModal === "register"}
@@ -137,7 +117,6 @@ function App() {
         handleRegister={handleRegister}
         switchToLogin={handleSwitchToLogin}
         errorMessage={errorMessage}
-    
       />
       <LoginModal
         isOpen={activeModal === "login"}

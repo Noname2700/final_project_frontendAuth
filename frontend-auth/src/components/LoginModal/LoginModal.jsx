@@ -2,7 +2,7 @@ import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import { useForm } from "../../hooks/useForm";
 import { useEffect } from "react";
 
-function LoginModal({ isOpen, onClose, handleLogin, switchToRegister, setIsLoggedIn, setFormData}) {
+function LoginModal({ isOpen, onClose, handleLogin, switchToRegister, errorMessage }) {
   const { values, handleChange, errors, isValid, resetForm } = useForm({
     email: "",
     password: "",
@@ -20,17 +20,13 @@ function LoginModal({ isOpen, onClose, handleLogin, switchToRegister, setIsLogge
     handleLogin(values);
   };
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setFormData({ email: "", password: "", username: "" });
-  };
-
   return (
     <ModalWithForm
       title="Sign In"
       buttontext="Sign In"
       onSubmit={handleSubmit}
       handleCloseClick={onClose}
+      isOpen={isOpen}
       isValid={isValid}
       hideSubmitButton={true}
     >
@@ -57,12 +53,14 @@ function LoginModal({ isOpen, onClose, handleLogin, switchToRegister, setIsLogge
         <span>{errors.password}</span>
       </label>
       <div className="modal__button-row">
+        {errorMessage && <span className="modal__error modal__error_visible">{errorMessage}</span>}
         <button
           type="submit"
-          buttontext="Sign In"
-          className={`modal__submit-btn ${isValid ? "modal__submit-btn_disabled" : ""}`}
+          className={`modal__submit-btn ${!isValid ? "modal__submit-btn_disabled" : ""}`}
           disabled={!isValid}
-        ></button>
+        >
+          Sign In
+        </button>
         <button
           type="button"
           className="modal__link-btn"
