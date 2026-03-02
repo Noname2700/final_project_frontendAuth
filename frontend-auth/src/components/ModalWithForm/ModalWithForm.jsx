@@ -3,7 +3,7 @@ import "./ModalWithForm.css";
 function ModalWithForm({
   children,
   title,
-  buttonText,
+  buttontext,
   onSubmit,
   handleCloseClick,
   isOpen,
@@ -23,7 +23,7 @@ function ModalWithForm({
           {children}
           {!hideSubmitButton && (
             <button type="submit" disabled={!isValid}>
-              {buttonText}
+              {buttontext}
             </button>
           )}{" "}
         </form>

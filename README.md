@@ -1,2 +1,0 @@
-# Frontend Auth
-first commit.

@@ -2,15 +2,15 @@ import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import { useForm } from "../../hooks/useForm";
 import { useEffect } from "react";
 
-function LoginModal({ isOpen, onClose, handleLogin, switchToRegister }) {
-  const { values, handleChange, errors, isValid } = useForm({
+function LoginModal({ isOpen, onClose, handleLogin, switchToRegister, setIsLoggedIn, setFormData}) {
+  const { values, handleChange, errors, isValid, resetForm } = useForm({
     email: "",
     password: "",
   });
 
   useEffect(() => {
     if (isOpen) {
-      resetForm();
+      resetForm({ email: "", password: "" });
     }
   }, [isOpen, resetForm]);
 
@@ -20,10 +20,15 @@ function LoginModal({ isOpen, onClose, handleLogin, switchToRegister }) {
     handleLogin(values);
   };
 
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setFormData({ email: "", password: "", username: "" });
+  };
+
   return (
     <ModalWithForm
       title="Sign In"
-      buttonText="Sign In"
+      buttontext="Sign In"
       onSubmit={handleSubmit}
       handleCloseClick={onClose}
       isValid={isValid}
@@ -54,7 +59,7 @@ function LoginModal({ isOpen, onClose, handleLogin, switchToRegister }) {
       <div className="modal__button-row">
         <button
           type="submit"
-          buttonText="Sign In"
+          buttontext="Sign In"
           className={`modal__submit-btn ${isValid ? "modal__submit-btn_disabled" : ""}`}
           disabled={!isValid}
         ></button>

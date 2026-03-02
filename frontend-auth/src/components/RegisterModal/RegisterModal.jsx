@@ -10,7 +10,7 @@ function RegisterModal({
   switchToLogin,
   errorMessage,
 }) {
-  const { values, handleChange, errors, isValid } = useForm({
+  const { values, handleChange, errors, isValid, resetForm } = useForm({
     email: "",
     password: "",
     username: "",
@@ -18,7 +18,7 @@ function RegisterModal({
 
   useEffect(() => {
     if (isOpen) {
-      resetForm();
+      resetForm({email:'', password:'', username:''});
     }
   }, [isOpen, resetForm]);
 
@@ -33,7 +33,7 @@ function RegisterModal({
   return (
     <ModalWithForm
       title="Sign Up"
-      buttonText="Sign Up"
+      buttontext="Sign Up"
       isOpen={isOpen}
       handleCloseClick={onClose}
       onSubmit={handleSubmit}
@@ -78,7 +78,7 @@ function RegisterModal({
       <div className="modal__button-row">
         <button
           type="submit"
-          buttonText="Sign Up"
+          buttontext="Sign Up"
           className={`modal__submit-btn ${isValid ? "modal__submit-btn_disabled" : ""}`}
           disabled={!isValid}
         ></button>
